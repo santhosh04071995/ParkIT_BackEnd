@@ -29,7 +29,9 @@ myapp.post('/login',authController.login)
 myapp.get('/account',authenticateVerification,authController.account)
     
 //only owner can add parking
-myapp.post("/owner",authenticateVerification, authorization(['owner']), upload.single("image"),ownerController.addParking);
+// myapp.post("/owner",authenticateVerification, authorization(['owner']), upload.single("image"),ownerController.addParking);
+
+myapp.post("/owner",authenticateVerification, authorization(['owner']), upload.array("image",5),ownerController.addParking);
 
 //only adnmin can access all pending-parking-request  
 myapp.get('/parkings',authenticateVerification,authorization(['admin']),adminController.parking)

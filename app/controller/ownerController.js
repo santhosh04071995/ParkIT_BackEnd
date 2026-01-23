@@ -12,10 +12,11 @@ let ownerController = {}
 
 
 ownerController.addParking= async (request,response)=> {
-   console.log('hello', request.body,)
+   console.log('hello', request.body)
   try {
-        // console.log('kk', request.file)
-     let imageUrl = request.file.path
+    console.log('kk', request.files)
+     let imageUrl = request.files.map((element,index)=>element.path )
+     console.log('after',imageUrl)
     
     let body = request.body
     

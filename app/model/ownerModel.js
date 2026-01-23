@@ -37,7 +37,7 @@ let ownerSchema = mongoose.Schema({
     },
     
     image:{
-        type:String
+        type:Array
     },
     status:{
         type:String,
