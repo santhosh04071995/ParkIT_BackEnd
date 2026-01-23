@@ -53,6 +53,10 @@ myapp.post('/search',authenticateVerification,authorization('user'),userControll
 // fetching bookingslot on particular spotID
 myapp.get('/bookingslot/:id',authenticateVerification,authorization('user'),userController.bookingslot)
 
+myapp.get('/bookinghistory/:id',authenticateVerification,authorization('user'),userController.history)
+
+
+
 myapp.listen(process.env.PORT,()=> {
     console.log('server ispost stated')
 })

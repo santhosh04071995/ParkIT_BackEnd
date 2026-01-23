@@ -256,4 +256,20 @@ userController.bookingslot= async (request,response)=> {
   }
 }
 
+
+userController.history = async (request,response)=> {
+  let id = request.params.id
+  console.log('history', id)
+  try {
+    let result = await bookingModel.find({userId :id}).populate('spotId')
+    if(!result){
+      return response.status(404).json({ message: 'No booking yet!!!' })
+    }
+    console.log('tata', result)
+    return response.status(200).json(result)
+  } catch (error) {
+    return response.status(400).json({message: 'error in bookingslot api' })
+  }
+}
+
 export default userController

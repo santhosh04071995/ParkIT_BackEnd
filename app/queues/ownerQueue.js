@@ -9,10 +9,10 @@ const connection = new IORedis({
   host: "127.0.0.1",
   // 6379
   port: 6379,
-  maxRetriesPerRequest: null,
+  maxRetriesPerRequest: null, 
 });
 
-//after connecting, create a queue named as ownerQueue
+//after connecting, create a queue named as ownerQueue in side redis
 const ownerQueue = new Queue("ownerQueue", { connection });
  
 console.log("✅ ownerQueue initialized successfully (BullMQ v5+)");
