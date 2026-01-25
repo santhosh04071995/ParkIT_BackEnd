@@ -1,3 +1,6 @@
+
+import dotenv from 'dotenv'
+dotenv.config();  
 import ownerQueue from "../queues/ownerQueue.js";
 import ownerModel from "../model/ownerModel.js"
 import { isAfter, differenceInMilliseconds, differenceInHours, differenceInMinutes, add, isBefore, parse, format, subHours, isEqual } from "date-fns"
@@ -271,5 +274,54 @@ userController.history = async (request,response)=> {
     return response.status(400).json({message: 'error in bookingslot api' })
   }
 }
+
+userController.location = async (request,response)=> {
+  let lat = request.params.lat
+  let long = request.params.long
+  let API_KEY = process.env.MAPSCO_API_KEY
+  // console.log('history', lat)
+  // console.log('history', long)
+  // console.log('myapi', API_KEY )
+  try {
+    let result = await axios.get(`https://geocode.maps.co/reverse?lat=${lat}&lon=${long}&api_key=${API_KEY}`)  
+     console.log('result', result.data)
+     return response.status(200).json(result.data)
+    
+  } catch (error) {
+    console.log('error', error)
+    return response.status(500).json({ message: "Location API failed" })
+  }
+}
+
+// userController.location = async (req, res) => {
+//   const { lat, long } = req.params
+//   const API_KEY = process.env.MAPSCO_API_KEY
+//   console.log('lat',lat)
+//   console.log('long',long)
+//   console.log('API_KEY',API_KEY)
+//   if (!API_KEY) {
+//     return res.status(500).json({ message: "API key missing" })
+//   }
+//     console.log('jack')
+//   try {
+//     const result = await axios.get(
+//       "https://geocode.maps.co/reverse",
+//       {
+//         params: {
+//           lat,
+//           lon: long,
+//           api_key: API_KEY
+//         }
+//       }
+//     )
+//     // console.log('second')
+//     console.log('kilo', result)
+//     return res.status(200).json(result.data)
+//   } catch (error) {
+//     console.error("API ERROR:", error.response?.data || error.message)
+//     return res.status(500).json({ message: "Location API failed" })
+//   }
+// }
+
 
 export default userController
