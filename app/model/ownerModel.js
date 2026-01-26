@@ -56,6 +56,14 @@ let ownerSchema = mongoose.Schema({
         type: Number,
         default:0
     },
+    // totalSpots: {
+    //     type: Number,
+    //     default:1
+    // },
+
+    EVCharger: {
+        type: String,
+    },
 
     owner:{
         type: mongoose.Schema.Types.ObjectId,

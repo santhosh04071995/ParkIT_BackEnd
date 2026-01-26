@@ -10,7 +10,9 @@ let ownerValidation = Joi.object({
     security :Joi.string().required(),
     address: Joi.string().required(),
     latitude: Joi.number().required(),
-    longitude:Joi.number().required()
+    longitude:Joi.number().required(),
+    // totalSpots: Joi.number().integer().min(1).required(), 
+    EVCharger: Joi.string().required() 
 
 })
 export default ownerValidation
