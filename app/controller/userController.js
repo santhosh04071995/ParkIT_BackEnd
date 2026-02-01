@@ -12,20 +12,55 @@ import { response } from "express";
 let userController = {}
 
 userController.chat = async (request, response) => {
+  console.log('kia', request.body.message)
+  console.log('api',process.env.OPENREACT_API_KEY)
+  let API= process.env.OPENREACT_API_KEY
   try {
-    let value = request.body.message
-    let val = `You are my ParkIT AI Assistant,don't say that you are parkIT assistant for every request, 
-        say when ever user ask unrelaetd question',question is ${value}`
-    console.log('val', val)
-    let result = await axios.post('https://apifreellm.com/api/chat', { message: value })
-    console.log(result.data.response)
-    return response.status(200).json(result.data.response)
-
+    const apiresponse = await axios.post(
+      'https://openrouter.ai/api/v1/chat/completions',
+      {
+        model: 'gpt-4.1-mini',
+        max_tokens: 1000,
+        messages: [
+          { role: 'user', content: request.body.message } 
+        ]
+      },
+      {
+        headers: {
+          'Authorization': `Bearer ${API}`,
+          'Content-Type': 'application/json'
+        }
+      }
+    );
+    console.log('final', apiresponse.data.choices[0].message.content)
+    // return response.status(404).json({ message: 'Not yet accepted by admin' })
+    return response.status(200).json({message:apiresponse.data.choices[0].message.content}); 
   } catch (error) {
     console.log('it iserror', error)
     return response.status(500).json('Server error, Please try after some time!!! ')
   }
 }
+
+
+
+
+
+
+// userController.chat = async (request, response) => {
+//   try {
+//     let value = request.body.message
+//     let val = `You are my ParkIT AI Assistant,don't say that you are parkIT assistant for every request, 
+//         say when ever user ask unrelaetd question',question is ${value}`
+//     console.log('val', val)
+//     let result = await axios.post('https://apifreellm.com/api/chat', { message: value })
+//     console.log(result.data.response)
+//     return response.status(200).json(result.data.response)
+
+//   } catch (error) {
+//     console.log('it iserror', error)
+//     return response.status(500).json('Server error, Please try after some time!!! ')
+//   }
+// }
 
 userController.list = async (request, response) => {
   let accepted = await ownerModel.find({ status: 'accept' })
